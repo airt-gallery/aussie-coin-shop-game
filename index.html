@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="airt-id" content="aussie-coin-shop-game">
+<meta name="airt-version" content="1.0">
+<title>Aussie Coin Shop Game</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#24304f;--soft:#526079;--teal:#087b70;--sun:#ffd04d;--coral:#d95745;--line:#e5dccb;--good:#126d43;--bad:#a83b20}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff1d6,#e7f5ef) fixed;min-height:100vh;line-height:1.2;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #7041cf;outline-offset:2px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.app{max-width:480px;margin:0 auto;padding:10px 12px 16px}
+header{display:flex;align-items:center;gap:10px;margin:0 2px 9px}
+header>svg{width:43px;height:43px;flex:none}
+h1{font-size:22px;margin:0;letter-spacing:-.3px}
+header p{margin:2px 0 0;font-size:13px;color:var(--soft);font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;padding:4px;border-radius:15px;box-shadow:0 2px 8px rgba(36,48,79,.09);margin-bottom:9px}
+.tab{min-height:44px;border-radius:11px;background:transparent;font-weight:800;font-size:14px;color:var(--soft);padding:4px 2px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.card{background:#fffdf8;border:1px solid #efe6d5;border-radius:20px;padding:11px;box-shadow:0 4px 14px rgba(36,48,79,.08);margin-bottom:9px}
+h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:10px 0 6px}
+.hero{padding:0;overflow:hidden;background:#126f68;color:#fff;border-color:#126f68}
+.hero>svg{display:block;width:100%;height:150px}
+.heroIn{padding:11px}
+.heroTop{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hero h2{font-size:19px;margin:0 0 3px}
+.hero p{margin:0;font-size:13.5px;line-height:1.3}
+.badge{background:#fff1bd;color:var(--ink);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
+.stat{background:rgba(255,255,255,.15);border-radius:12px;padding:7px 1px;text-align:center}
+.stat b{display:block;font-size:19px}.stat span{font-size:11px;font-weight:700;white-space:nowrap}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:14px;background:var(--sun);color:var(--ink);font-size:17px;font-weight:800;box-shadow:0 3px 0 #d6a624;padding:5px 8px}
+.go{background:var(--teal);color:#fff;box-shadow:0 3px 0 #07564f}
+.mid{min-height:44px;border-radius:12px;background:#f3efe5;border:1px solid var(--line);font-weight:800;font-size:14px;padding:5px 7px}
+.mid[aria-pressed=true]{background:#fff0b8;border-color:#d5a522}
+.mid.arm{background:#ffe3dc;border-color:var(--bad);color:var(--bad)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.lvl{text-align:left;background:#fff;border:2px solid var(--line);border-radius:13px;padding:7px 9px;min-height:77px}
+.lvl[aria-pressed=true]{background:#dff3ec;border-color:var(--teal)}
+.lvl small{display:flex;justify-content:space-between;gap:3px;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--teal)}
+.lvl b{display:block;font-size:15px;margin:3px 0}.lvl span{font-size:12px;color:var(--soft);font-weight:600}
+.row{display:flex;gap:6px;align-items:stretch;margin-top:7px}.row>*{flex:1;min-width:0}
+.row .grow{flex:1.6}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:800;font-size:12.5px}
+.pill{background:#f1ecdf;border-radius:99px;padding:6px 7px;white-space:nowrap}
+.pill.hot{background:#ffe9c7;color:#8d4300}
+.quit{min-height:36px;border-radius:10px;background:#f1ecdf;font-weight:800;font-size:12px;padding:0 9px}
+.dots{display:flex;gap:4px;margin:6px 0 8px}.dots i{flex:1;height:5px;border-radius:9px;background:#e7e1d5}
+.dots i.now{background:#3c78b4}.dots i.ok{background:#20885b}.dots i.no{background:#e99262}
+.order{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fff0c9,#ffedda);border-radius:15px;padding:8px 10px;min-height:88px}
+.items{display:flex;gap:0;flex:none}.items svg{width:57px;height:57px;flex:none}
+.items.two svg{width:39px;height:46px}
+.items.two+.orderText{font-size:12px}
+.orderText{flex:1;min-width:0}
+.orderText .k{font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:800;color:#8c4b2a}
+.itemLine{font-size:16px;font-weight:800;margin-top:3px}
+.twoLines .itemLine{font-size:13px;margin-top:2px}
+.orderNote{font-size:13px;margin-top:3px;font-weight:600}
+.orderNote.cash{font-size:12px;color:#075f55;font-weight:800}
+.tray{background:#f0f3ef;border:2px dashed #b8cfc2;border-radius:14px;margin:8px 0 6px;padding:6px 8px}
+.trayTop{display:flex;justify-content:space-between;align-items:center;gap:5px;font-weight:800;font-size:14px}
+.trayTop b{font-size:22px;color:var(--teal);font-variant-numeric:tabular-nums}
+.trayItems{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;min-height:34px;max-height:74px;overflow:auto;align-items:center}
+.trayItems .empty{font-size:12px;color:var(--soft);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:3px;min-height:32px;border-radius:10px;background:#fff;border:1px solid #c9d5cc;padding:2px 7px;font-size:13px;font-weight:800}
+.chip i{font-style:normal;color:#9e3d2c;font-size:16px}
+.tools{display:flex;gap:4px}
+.tools button{min-height:30px;background:transparent;color:var(--ink);font-size:12px;font-weight:800;text-decoration:underline;padding:3px 5px}
+.tools button:disabled{opacity:.4}
+.purseLabel{font-size:12px;font-weight:800;color:var(--soft);margin:5px 0 4px}
+.coins{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.notes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px}
+.notes.few{grid-template-columns:repeat(4,1fr)}
+.money{padding:2px;background:#f6f2e8;border:1px solid #e9e0cf;border-radius:11px;min-height:49px;display:flex;align-items:center;justify-content:center}
+.money svg{display:block;width:100%;max-width:110px;height:45px}
+.money.note{min-height:40px}.money.note svg{height:35px}
+.money:active{transform:scale(.96);background:#e2f1e9}
+.money:disabled{opacity:.55}
+.fb{margin:7px 0 0;border-radius:12px;padding:7px 9px;font-weight:600;font-size:13px;line-height:1.3;text-align:center}
+.fb.ok{background:#dcf5e5;color:#0c5c34}.fb.no{background:#ffeede;color:#8a3a0c}.fb.tip{background:#fff3c4;color:#694800}
+.actions{margin-top:9px}.actions .mid{min-height:48px}
+.finish{text-align:center}.finish>svg{width:100px;height:90px}
+.stars{font-size:42px;letter-spacing:6px;color:#e6a500;line-height:1.1}.stars .off{color:#d8d8d0}
+.pb{display:inline-block;background:var(--sun);border-radius:99px;padding:5px 14px;font-weight:800;margin:8px 0}
+.finish .stat{background:#f1ecdf}.finish .stats{grid-template-columns:repeat(3,1fr)}
+.review{text-align:left;margin:0;padding:0;list-style:none}
+.review li{background:#fff1df;border-radius:12px;padding:9px 11px;margin-bottom:6px;font-weight:700;font-size:14px;line-height:1.35}
+.left{text-align:left}
+.note{font-size:12.5px;color:var(--soft);margin:8px 0 0;text-align:center;line-height:1.35}
+footer{text-align:center;font-size:12px;color:var(--soft);padding:3px 8px;line-height:1.4}
+body.playing footer{display:none}
+.exShop{display:flex;align-items:center;gap:10px;background:#e6f3ed;border-radius:15px;padding:9px;margin-bottom:9px}
+.exShop svg{width:100px;height:78px;flex:none}.exShop h2{font-size:20px;margin:0 0 4px}.exShop p{margin:0;font-size:13px;line-height:1.35}
+.guide{display:grid;gap:6px;font-size:13.5px;line-height:1.35}
+.guide p{margin:0}
+.rounding{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
+.rounding th{background:#f1ecdf}.rounding th,.rounding td{padding:6px 4px;border-bottom:1px solid var(--line)}
+@media(max-width:350px){.app{padding:8px 7px}.card{padding:8px}.pill{padding:5px 4px;font-size:11px}.items.two svg{width:30px}.tab{font-size:12px}}
+@media(min-width:820px){
+ .app{max-width:1000px;padding:24px}
+ h1{font-size:29px}header p{font-size:15px}header>svg{width:54px;height:54px}
+ .tabs{max-width:600px;margin:0 auto 18px}.tab{font-size:17px}
+ .card{padding:20px}.hero{padding:0}.heroIn{padding:20px}.hero>svg{height:235px}
+ .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .split>div{min-width:0}
+ .lvl{min-height:110px;padding:14px}.lvl b{font-size:19px}.lvl span{font-size:14px}
+ .order{min-height:220px;flex-direction:column;justify-content:center;text-align:center;gap:14px;padding:18px}
+ .items svg{width:100px;height:100px}.items.two svg{width:85px;height:90px}
+ .itemLine,.twoLines .itemLine{font-size:20px}
+ .money{min-height:68px}.money svg{height:63px}.money.note{min-height:58px}.money.note svg{height:50px}
+ .trayItems{min-height:55px}.chip{min-height:36px}
+ #finishCard{max-width:620px;margin:0 auto 12px}
+ .fb{font-size:15px;padding:12px}
+}
+@media(max-width:819px) and (min-height:740px){
+ #game .order{min-height:124px;padding:12px}
+ #game .items svg{width:80px;height:80px}
+ #game .items.two svg{width:53px;height:65px}
+ #game .money{min-height:60px}#game .money svg{height:56px}
+ #game .money.note{min-height:49px}#game .money.note svg{height:43px}
+ #game .tray{padding:10px;margin-top:12px}
+ #game .fb{font-size:15px;padding:10px}
+ #game .actions{margin-top:14px}
+}
+@media(max-width:819px){
+ #game .items.two svg{width:44px;height:54px}
+ #game .items.two+.orderText{font-size:13px}
+ #game .items.two+.orderText .itemLine{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 20h34v23H7z" fill="#fff" stroke="#24304f" stroke-width="3"/><path d="M5 9h38l3 13H2z" fill="#e66b50"/><path d="M14 9h9l-2 13h-9zm19 0h8l3 13h-11z" fill="#fff4da"/><rect x="13" y="27" width="22" height="12" rx="2" fill="#087b70"/></svg>
+<div><h1>Aussie Coin Shop</h1><p>A pretend corner shop for curious kids</p></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Game modes">
+<button class="tab" role="tab" id="tab-pay" data-mode="pay">Pay Exactly</button>
+<button class="tab" role="tab" id="tab-change" data-mode="change">Give Change</button>
+<button class="tab" role="tab" id="tab-explore" data-mode="explore">Explore Money</button>
+</nav>
+
+<section id="lobby" class="split">
+<div class="card hero">
+<svg viewBox="0 0 460 170" role="img" aria-label="A colourful pretend corner shop">
+<title>Pretend corner shop with treats and toys</title>
+<rect width="460" height="170" fill="#bfe8df"/>
+<circle cx="418" cy="32" r="21" fill="#ffe07a"/>
+<circle cx="32" cy="126" r="34" fill="#69b78e"/><rect x="27" y="126" width="10" height="44" fill="#9b6949"/>
+<rect x="65" y="30" width="330" height="140" fill="#fff6e2"/>
+<path d="M57 34L83 10h294l27 24z" fill="#e66b50"/>
+<rect x="137" y="8" width="186" height="30" rx="8" fill="#24304f"/>
+<text x="230" y="30" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">CORNER SHOP</text>
+<path d="M60 43h340l12 32H48z" fill="#e66b50"/>
+<path d="M108 43h43l-5 32h-49zm86 0h43l2 32h-48zm86 0h43l7 32h-49z" fill="#fff6e2"/>
+<path d="M48 74q22.75 20 45.5 0q22.75 20 45.5 0q22.75 20 45.5 0q22.75 20 45.5 0q22.75 20 45.5 0q22.75 20 45.5 0q22.75 20 45.5 0q22.75 20 45.5 0" fill="#d95745"/>
+<rect x="81" y="91" width="191" height="64" rx="5" fill="#b8dfed" stroke="#6b574b" stroke-width="5"/>
+<rect x="307" y="90" width="65" height="80" rx="4" fill="#087b70" stroke="#6b574b" stroke-width="4"/>
+<circle cx="359" cy="132" r="3.5" fill="#ffd04d"/>
+<path d="M84 125h185" stroke="#9b6949" stroke-width="5"/>
+<circle cx="111" cy="113" r="11" fill="#e86c54"/><path d="M111 102l4-7" stroke="#367c4c" stroke-width="4"/>
+<path d="M143 124v-20l11-12 11 12v20z" fill="#ffc94d"/><circle cx="154" cy="92" r="7" fill="#f3a5ad"/>
+<path d="M196 98l16 12-16 17-14-17z" fill="#7764b5"/>
+<rect x="231" y="104" width="20" height="20" rx="3" fill="#4b91b6"/>
+<path d="M80 155h194" stroke="#c88e60" stroke-width="12"/>
+<circle cx="108" cy="143" r="9" fill="#f3c94e"/><circle cx="132" cy="143" r="9" fill="#e8a3a0"/>
+<path d="M211 148v-17l12-8 12 8v17z" fill="#6ba783"/>
+<rect x="0" y="164" width="460" height="6" fill="#d8b88b"/>
+</svg>
+<div class="heroIn">
+<div class="heroTop"><h2 id="heroTitle"></h2><span class="badge" id="demoBadge" hidden>Demo progress</span></div>
+<p id="heroSub"></p>
+<div class="stats" aria-label="Personal bests">
+<div class="stat"><b id="stBest">0</b><span>Best score</span></div>
+<div class="stat"><b id="stStreak">0</b><span>Best streak</span></div>
+<div class="stat"><b id="stStars">0</b><span>Total stars</span></div>
+<div class="stat"><b id="stGames">0</b><span>Games played</span></div>
+</div>
+<button class="big" id="startBtn">Open the Shop</button>
+</div>
+</div>
+<div class="card">
+<h2>Pick your level</h2>
+<div class="levels" id="levels"></div>
+<h3>Personal Bests</h3>
+<div class="row"><button class="mid grow" id="demoBtn">Load demo progress</button><button class="mid" id="resetBtn">Reset</button></div>
+<p class="note" id="lobbyNote" aria-live="polite">Demo progress uses made-up scores.</p>
+<p class="note">All levels are open. Choose whichever one you like.</p>
+</div>
+</section>
+
+<section id="game" class="card" hidden>
+<div class="bar"><span class="pill" id="gQ"></span><span class="pill" id="gScore"></span><span class="pill hot" id="gStreak"></span><button class="quit" id="quitBtn">Quit</button></div>
+<div class="dots" id="dots"></div>
+<div class="split">
+<div>
+<div class="order" id="order"></div>
+<div class="fb" id="fb" aria-live="polite" hidden></div>
+</div>
+<div>
+<div id="gamePurse"></div>
+<div class="row actions">
+<button class="mid" id="hintBtn">Hint</button>
+<button class="big go grow" id="checkBtn">Check Money</button>
+<button class="big grow" id="nextBtn" hidden>Next customer</button>
+</div>
+<button class="mid" id="showBtn" style="width:100%;margin-top:8px" hidden>Show me the answer</button>
+</div>
+</div>
+</section>
+
+<section id="finishCard" class="card finish" hidden>
+<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M34 22H14c0 22 10 32 26 32M86 22h20c0 22-10 32-26 32" fill="none" stroke="#d9a000" stroke-width="7" stroke-linecap="round"/><path d="M30 10h60v26c0 20-13 34-30 34S30 56 30 36z" fill="#ffd04d" stroke="#d9a000" stroke-width="4"/><path d="M54 70h12v18H54z" fill="#d9a000"/><rect x="36" y="88" width="48" height="14" rx="5" fill="#087b70"/><path d="M60 24l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#fff"/></svg>
+<h2 id="fTitle" style="font-size:24px;margin:4px 0"></h2>
+<div class="stars" id="fStars" role="img"></div>
+<div><span class="pb" id="fPB">New Personal Best!</span></div>
+<div class="stats"><div class="stat"><b id="fScore"></b><span>Score</span></div><div class="stat"><b id="fAcc"></b><span>First try</span></div><div class="stat"><b id="fStreak"></b><span>Best streak</span></div></div>
+<h3 class="left">Shopping to Practise</h3>
+<ul class="review" id="review"></ul>
+<div class="row actions"><button class="big" id="againBtn">Play Again</button></div>
+<div class="row"><button class="mid" id="homeBtn">Change level</button></div>
+</section>
+
+<section id="explore" class="card" hidden>
+<div class="split">
+<div>
+<div class="exShop">
+<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M18 29h64l-7 44H25z" fill="#f0b65b" stroke="#b77d35" stroke-width="3"/><path d="M33 32V23c0-24 34-24 34 0v9" fill="none" stroke="#087b70" stroke-width="6"/><path d="M34 41l2 24m15-24v24m17-24-2 24" stroke="#d8953f" stroke-width="4" stroke-linecap="round"/></svg>
+<div><h2>Explore Money</h2><p>Tap coins and notes to add them up. Free play, no score.</p></div>
+</div>
+<div id="exPurse"></div>
+</div>
+<div>
+<div class="guide" style="margin-top:12px">
+<h2>Meet Australian money</h2>
+<p>Coins: 5c, 10c, 20c, 50c, $1 and $2. Notes: $5, $10, $20, $50 and $100.</p>
+<p>100 cents make $1. These are pretend money pictures, only for playing.</p>
+<h3 style="margin:8px 0 0">Rounding a cash total</h3>
+<p>Round the whole basket to the nearest 5c when paying with cash. Card payments keep the exact amount.</p>
+<table class="rounding"><thead><tr><th scope="col">Total ends in</th><th scope="col">Cash total</th></tr></thead>
+<tbody><tr><td>1c or 2c</td><td>Down to 0c</td></tr><tr><td>3c or 4c</td><td>Up to 5c</td></tr><tr><td>6c or 7c</td><td>Down to 5c</td></tr><tr><td>8c or 9c</td><td>Up to the next 0c</td></tr></tbody></table>
+<p>If the total already ends in 0c or 5c, it stays the same.</p>
+</div>
+</div>
+</div>
+</section>
+<footer>Your progress is saved on this device only. No accounts, no ads, no internet needed.<br>A pretend maths game for learning. Prices are made up.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='aussie-coin-shop-game-progress';
+var $=function(id){return document.getElementById(id);};
+var DENS=[10000,5000,2000,1000,500,200,100,50,20,10,5];
+var LEVELS={
+ beginner:{name:'Little Shopper',rank:'Beginner',sub:'Treats under $1',n:6,two:false},
+ inter:{name:'Dollar Dazzler',rank:'Intermediate',sub:'Single items up to $10',n:6,two:false},
+ challenge:{name:'Basket Builder',rank:'Challenge',sub:'Add up two items',n:8,two:true},
+ master:{name:'Shopkeeper',rank:'Master',sub:'Baskets & cash rounding',n:8,two:true}
+};
+function svg(c,vb){return '<svg viewBox="'+(vb||'0 0 80 80')+'" aria-hidden="true">'+c+'</svg>';}
+var ART={
+ apple:'<path d="M40 26c-23-17-35 7-24 30 7 17 15 17 24 12 9 5 18 5 25-12 10-24-3-46-25-30z" fill="#e96b54"/><path d="M40 28q-1-13 5-20" fill="none" stroke="#765333" stroke-width="4"/><path d="M43 18q15-15 24-5-8 15-24 5" fill="#3d9668"/>',
+ banana:'<path d="M17 18c0 38 20 44 46 26l7 7c-22 32-64 19-60-31z" fill="#f5c945" stroke="#c99b24" stroke-width="3"/><path d="M14 19l-1-9h9l2 10" fill="#8c6940"/>',
+ ice:'<path d="M23 39h34L40 75z" fill="#dca365"/><path d="M29 46l18 15M47 44L32 64" stroke="#b77e43" stroke-width="3"/><circle cx="40" cy="28" r="22" fill="#f29eac"/><circle cx="27" cy="39" r="10" fill="#f29eac"/><circle cx="51" cy="39" r="11" fill="#f29eac"/><circle cx="42" cy="9" r="5" fill="#b84545"/>',
+ strawberry:'<path d="M40 73C27 62 12 43 17 30c5-14 17-8 23-6 7-3 20-8 24 6 5 14-10 32-24 43z" fill="#df5c62"/><path d="M22 27l17-6-3-13 9 12 15-4-8 12 12 6-22-2-12 9 1-13z" fill="#3d9668"/><g fill="#ffe8b5"><circle cx="29" cy="40" r="2"/><circle cx="49" cy="39" r="2"/><circle cx="39" cy="49" r="2"/><circle cx="29" cy="54" r="2"/><circle cx="48" cy="56" r="2"/></g>',
+ lamington:'<rect x="13" y="21" width="54" height="49" rx="8" fill="#784d3b"/><path d="M13 44h54M23 21v22M43 21v22" stroke="#a87558" stroke-width="3"/><g fill="#fff5df"><circle cx="22" cy="29" r="2"/><circle cx="35" cy="36" r="2"/><circle cx="54" cy="28" r="2"/><circle cx="57" cy="40" r="2"/><circle cx="25" cy="56" r="2"/><circle cx="40" cy="61" r="2"/><circle cx="57" cy="55" r="2"/><circle cx="42" cy="28" r="2"/></g>',
+ cupcake:'<path d="M18 40h44l-7 32H25z" fill="#69aaa4"/><path d="M32 43l2 28m15-28-2 28" stroke="#91c5bb" stroke-width="4"/><path d="M15 42c-3-13 8-15 12-17 2-14 20-18 26-5 14 1 19 16 12 22z" fill="#ed9aaf"/><circle cx="41" cy="12" r="6" fill="#c64a42"/>',
+ sandwich:'<path d="M10 49L40 13l31 37-8 18H18z" fill="#e4b77d" stroke="#bd8b50" stroke-width="3"/><path d="M10 43q8-10 15-2 7-10 15-2 8-10 15-1 9-7 17 4L60 53 49 48 36 57 25 48z" fill="#59a66d"/><path d="M14 51h52L40 71z" fill="#f3cd57"/>',
+ balloon:'<path d="M40 59c-6 7 8 9 0 18" fill="none" stroke="#526079" stroke-width="2"/><ellipse cx="40" cy="33" rx="23" ry="27" fill="#8c76c7"/><path d="M40 57l-6 8h12z" fill="#8c76c7"/><path d="M26 31q1-13 10-15" fill="none" stroke="#d7ccef" stroke-width="4" stroke-linecap="round"/>',
+ yoyo:'<circle cx="40" cy="45" r="28" fill="#4c94c2" stroke="#34769f" stroke-width="3"/><circle cx="40" cy="45" r="18" fill="#f4c650"/><circle cx="40" cy="45" r="6" fill="#24304f"/><path d="M40 45V8h12" fill="none" stroke="#765b49" stroke-width="3"/>',
+ ball:'<circle cx="40" cy="41" r="30" fill="#fff3d8" stroke="#24304f" stroke-width="2"/><path d="M40 11c-28 18-24 43 0 60-18 2-30-13-30-30 0-16 13-28 30-30z" fill="#e66b50"/><path d="M40 11c27 2 30 21 30 30 0 17-12 29-30 30 14-27 18-43 0-60z" fill="#3f96b5"/><circle cx="40" cy="41" r="5" fill="#f4c650"/>',
+ kite:'<path d="M40 7L66 34 40 60 14 34z" fill="#ef8b57"/><path d="M40 7v27H66zM40 34H14l26 26z" fill="#f4c650"/><path d="M40 7v53M14 34h52" stroke="#fff6df" stroke-width="2"/><path d="M40 60q-15 7-3 15" fill="none" stroke="#526079" stroke-width="3"/>',
+ bear:'<circle cx="18" cy="24" r="12" fill="#b98255"/><circle cx="62" cy="24" r="12" fill="#b98255"/><circle cx="40" cy="42" r="26" fill="#c99565"/><ellipse cx="40" cy="51" rx="13" ry="10" fill="#f4ddbb"/><circle cx="30" cy="37" r="3" fill="#393044"/><circle cx="50" cy="37" r="3" fill="#393044"/><ellipse cx="40" cy="47" rx="5" ry="3.5" fill="#393044"/><path d="M35 55q5 5 10 0" fill="none" stroke="#393044" stroke-width="2"/><path d="M32 68h16v8H32z" fill="#087b70"/>',
+ blocks:'<rect x="11" y="41" width="28" height="28" rx="4" fill="#e98262"/><rect x="42" y="41" width="28" height="28" rx="4" fill="#4c94c2"/><rect x="26" y="11" width="28" height="28" rx="4" fill="#e9be48"/><circle cx="25" cy="55" r="6" fill="#fff4d8"/><path d="M50 61l6-12 7 12zM34 31l6-12 7 12z" fill="#fff4d8"/>',
+ car:'<path d="M9 47l10-8 10-19h23l13 20 8 5v18H9z" fill="#dc6b59"/><path d="M33 26h7v13H25zm11 0h6l8 13H44z" fill="#ccecf0"/><circle cx="23" cy="62" r="9" fill="#24304f"/><circle cx="59" cy="62" r="9" fill="#24304f"/><circle cx="23" cy="62" r="3" fill="#fff"/><circle cx="59" cy="62" r="3" fill="#fff"/>',
+ book:'<path d="M17 12h46v55H23q-9 0-9 8V19q0-7 3-7z" fill="#7968b5"/><path d="M20 63h43v10H22q-10-2-2-10z" fill="#fff3d8"/><path d="M40 23l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffdd72"/>',
+ robot:'<path d="M40 6v12" stroke="#526079" stroke-width="4"/><circle cx="40" cy="7" r="4" fill="#e66b50"/><rect x="17" y="17" width="46" height="30" rx="8" fill="#5c9fa3"/><circle cx="30" cy="31" r="4" fill="#fff"/><circle cx="50" cy="31" r="4" fill="#fff"/><rect x="23" y="50" width="34" height="21" rx="5" fill="#e8b951"/><path d="M12 51v16m56-16v16M31 71v5m18-5v5" stroke="#526079" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="60" r="4" fill="#fff4d8"/>'
+};
+var SMALL=[
+ ['Apple','apple'],['Banana','banana'],['Strawberry','strawberry'],['Lamington','lamington'],['Icy treat','ice'],['Cupcake','cupcake']
+];
+var MEDIUM=[
+ ['Cheese sandwich','sandwich'],['Party balloon','balloon'],['Icy treat','ice'],['Yo-yo','yoyo'],['Cupcake','cupcake'],['Lamington','lamington'],['Building blocks','blocks']
+];
+var LARGE=[
+ ['Beach ball','ball'],['Kite','kite'],['Teddy bear','bear'],['Toy car','car'],['Storybook','book'],['Robot toy','robot'],['Building blocks','blocks']
+];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function rand(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function fmt(c){if(c===0)return '$0.00';if(c<100)return c+'c';return '$'+(c/100).toFixed(2);}
+function label(d){return d<100?d+'c':'$'+(d/100);}
+function cash(c){return Math.floor((c+2)/5)*5;}
+function sum(a){return a.reduce(function(s,v){return s+v;},0);}
+function notesFor(lv,zero){
+ if(lv==='explore')return [500,1000,2000,5000,10000];
+ if(lv==='beginner')return [];
+ if(lv==='inter')return [500,1000];
+ if(lv==='challenge')return [500,1000,2000];
+ return [500,1000,2000,5000];
+}
+function moneyArt(d){
+ var f=label(d);
+ if(d<500){
+  var gold=d===100||d===200;
+  return svg('<circle cx="30" cy="30" r="'+(d===50?27:d===5?22:25)+'" fill="'+(gold?'#f5d16d':'#dce4eb')+'" stroke="'+(gold?'#b88b25':'#8291a3')+'" stroke-width="3"/><text x="30" y="36" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-weight="800" font-size="18" fill="#24304f">'+f+'</text>','0 0 60 60');
+ }
+ return svg('<rect x="2" y="3" width="116" height="46" rx="8" fill="#cfe8df" stroke="#43877d" stroke-width="3"/><text x="60" y="35" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-weight="800" font-size="27" fill="#24304f">'+f+'</text>','0 0 120 52');
+}
+function makeItem(group,price){return {name:group[0],art:group[1],price:price};}
+function payment(c){
+ var choices=[100,200,500,1000,2000,5000];
+ for(var i=0;i<choices.length;i++)if(choices[i]>c)return choices[i];
+ return 10000;
+}
+function makeQ(lv,mode,index){
+ var items=[],a,b;
+ if(lv==='beginner'){
+   items=[makeItem(pick(SMALL),rand(2,18)*5)];
+ }else if(lv==='inter'){
+   items=[makeItem(pick(MEDIUM),rand(4,39)*25)];
+   if(items[0].price>500)items[0]=makeItem(pick(LARGE),items[0].price);
+ }else{
+   a=pick(MEDIUM);do{b=pick(LARGE);}while(b[1]===a[1]);
+   if(lv==='challenge'){
+     items=[makeItem(a,rand(2,20)*25),makeItem(b,rand(2,12)*50)];
+   }else{
+     items=[makeItem(a,rand(150,799)),makeItem(b,rand(500,1899))];
+     var total=items[0].price+items[1].price;
+     if(total%5===0)items[1].price+=index%2?3:2;
+   }
+ }
+ var raw=sum(items.map(function(i){return i.price;}));
+ return question(items,mode);
+}
+function question(items,mode){
+ var raw=sum(items.map(function(i){return i.price;})),c=cash(raw),paid=mode==='change'?payment(c):0;
+ return {items:items,mode:mode,raw:raw,cash:c,paid:paid,target:mode==='change'?paid-c:c};
+}
+function breakdown(c){var out=[];DENS.forEach(function(d){while(c>=d){out.push(d);c-=d;}});return out;}
+function blank(){return {best:0,streak:0,stars:0,games:0,levels:{},demo:false};}
+function num(v){return typeof v==='number'&&isFinite(v)&&v>=0?Math.floor(v):0;}
+function load(){
+ var b=blank();
+ try{
+  var rawStore;
+  try{rawStore=localStorage.getItem(KEY);}catch(err){storageOK=false;return b;}
+  var d=JSON.parse(rawStore||'null');
+  if(d&&typeof d==='object'){
+   b.best=num(d.best);b.streak=num(d.streak);b.stars=num(d.stars);b.games=num(d.games);b.demo=!!d.demo;
+   if(d.levels&&typeof d.levels==='object')Object.keys(d.levels).forEach(function(k){
+     var l=d.levels[k];
+     if(/^(pay|change)-(beginner|inter|challenge|master)$/.test(k)&&l&&typeof l==='object')b.levels[k]={best:num(l.best),stars:Math.min(3,num(l.stars))};
+   });
+  }
+ }catch(e){}
+ return b;
+}
+var storageOK=true;
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(prog));storageOK=true;}
+ catch(e){storageOK=false;}
+}
+var prog=load(),mode='pay',level='beginner',game=null,ex=[200,100,50,20,10,5],armed=false;
+function clearDemoArm(){if(typeof demoArmed!=='undefined'){demoArmed=false;}$('demoBtn').textContent='Load demo progress';}
+function resetArm(){clearDemoArm();armed=false;$('resetBtn').textContent='Reset';$('resetBtn').classList.remove('arm');}
+function show(id){
+ ['lobby','game','finishCard','explore'].forEach(function(s){$(s).hidden=s!==id;});
+ ['pay','change','explore'].forEach(function(m){$('tab-'+m).setAttribute('aria-selected',String(m===mode));$('tab-'+m).tabIndex=m===mode?0:-1;});
+ document.body.classList.toggle('playing',id==='game');
+ resetArm();
+}
+function lobby(){
+ show('lobby');
+ $('heroTitle').textContent=mode==='change'?'Be the shopkeeper':'Shopping time';
+ $('heroSub').textContent=mode==='change'?'A customer has paid. Give back the right change.':'Choose coins and notes to pay the exact price.';
+ $('stBest').textContent=prog.best;$('stStreak').textContent=prog.streak;$('stStars').textContent=prog.stars;$('stGames').textContent=prog.games;
+ $('demoBadge').hidden=!prog.demo;
+ var statsText=storageOK?(prog.demo?'Showing made-up demo progress.':'Demo progress uses made-up scores.'):'This browser cannot save progress. You can still play.';
+ $('lobbyNote').textContent=statsText;
+ $('levels').innerHTML=Object.keys(LEVELS).map(function(k){
+  var l=LEVELS[k],p=prog.levels[mode+'-'+k];
+  return '<button class="lvl" data-level="'+k+'" aria-pressed="'+(k===level)+'"><small>'+l.rank+'</small><b>'+l.name+'</b><span>'+(p?'Best '+p.best+' · '+p.stars+'/3 stars':l.sub)+'</span></button>';
+ }).join('');
+}
+
+function qNow(){return game.qs[game.i];}
+function purse(host,arr,lv,locked){
+ var counts={};arr.forEach(function(d){counts[d]=(counts[d]||0)+1;});
+ var chips=DENS.filter(function(d){return counts[d];}).map(function(d){
+   return '<button class="chip" data-remove="'+d+'" aria-label="Remove '+label(d)+'" '+(locked?'disabled':'')+'>'+label(d)+(counts[d]>1?' × '+counts[d]:'')+' <i aria-hidden="true">×</i></button>';
+ }).join('');
+ function btn(d){return '<button class="money '+(d>=500?'note':'')+'" data-add="'+d+'" aria-label="Add '+label(d)+'" '+(locked?'disabled':'')+'>'+moneyArt(d)+'</button>';}
+ var ns=notesFor(lv);
+ host.innerHTML='<div class="tray"><div class="trayTop"><span>'+(mode==='change'?'Your change':'Your money')+'</span><b class="total">'+fmt(sum(arr))+'</b></div>'+
+ '<div class="trayItems">'+(chips||'<span class="empty">Tap money below to add it here.</span>')+'</div>'+
+ '<div class="tools" style="justify-content:flex-end"><button data-tool="undo" '+(locked||!arr.length?'disabled':'')+'>Undo</button><button data-tool="clear" '+(locked||!arr.length?'disabled':'')+'>Clear</button></div></div>'+
+ '<div class="coins">'+[5,10,20,50,100,200].map(btn).join('')+'</div>'+
+ (ns.length?'<div class="notes '+(ns.length<5?'few':'')+'">'+ns.map(btn).join('')+'</div>':'');
+}
+function feedback(text,kind){$('fb').hidden=!text;$('fb').textContent=text||'';$('fb').className='fb '+(kind||'tip');}
+function start(m,lv){
+ mode=m||mode;level=lv||level;
+ var qs=[],L=LEVELS[level];
+ for(var i=0;i<L.n;i++){
+   var q,tries=0;
+   do{q=makeQ(level,mode,i);tries++;}while(i>0&&tries<20&&qs[i-1].items.map(function(x){return x.name+x.price;}).join()===q.items.map(function(x){return x.name+x.price;}).join());
+   qs.push(q);
+ }
+ game={mode:mode,level:level,qs:qs,i:0,score:0,streak:0,bestStreak:0,results:[],review:[],tray:[],mistakes:0,hints:0,done:false,finished:false,demo:false};
+ renderGame();
+}
+function renderGame(){
+ show('game');
+ var g=game,q=qNow();
+ $('gQ').textContent=(g.i+1)+' / '+g.qs.length;
+ $('gScore').textContent='Score '+g.score;
+ $('gStreak').textContent='Streak '+g.streak;
+ $('dots').innerHTML=g.qs.map(function(_,i){
+   var r=g.results[i];return '<i class="'+(r?(r.clean?'ok':'no'):i===g.i?'now':'')+'"></i>';
+ }).join('');
+ var two=q.items.length>1;
+ var text='<div class="k">'+(q.mode==='change'?'Give the right change':'Pay the exact price')+'</div>'+
+ q.items.map(function(i){return '<div class="itemLine">'+i.name+' · '+fmt(i.price)+'</div>';}).join('');
+ if(q.raw!==q.cash)text+='<div class="orderNote cash">Cash total: '+fmt(q.cash)+' (rounded to 5c)</div>';
+ else if(two)text+='<div class="orderNote">Total: '+fmt(q.raw)+'</div>';
+ if(q.mode==='change')text+='<div class="orderNote">Customer pays '+fmt(q.paid)+'</div>';
+ $('order').innerHTML='<div class="items '+(two?'two':'')+'">'+q.items.map(function(i){return svg(ART[i.art]);}).join('')+'</div><div class="orderText '+(two?'twoLines':'')+'">'+text+'</div>';
+ purse($('gamePurse'),g.tray,g.level,g.done);
+ $('hintBtn').disabled=g.done;
+ $('checkBtn').hidden=g.done;
+ $('nextBtn').hidden=!g.done;
+ $('nextBtn').textContent=g.i===g.qs.length-1?'See my stars':'Next customer';
+ $('showBtn').hidden=g.done||g.mistakes===0;
+ feedback('', '');
+}
+function refreshPurse(){
+ var g=game;purse($('gamePurse'),g.tray,g.level,g.done);
+}
+function handlePurse(e,isEx){
+ var b=e.target.closest('button');if(!b||b.disabled)return;
+ if(!isEx&&(!game||game.done))return;
+ var a=isEx?ex:game.tray;
+ if(b.hasAttribute('data-add')){
+   if(a.length>=100){if(!isEx)feedback('Your tray is full. Clear it or remove some money.','tip');return;}
+   a.push(Number(b.getAttribute('data-add')));
+ }else if(b.hasAttribute('data-remove')){
+   var idx=a.lastIndexOf(Number(b.getAttribute('data-remove')));if(idx>=0)a.splice(idx,1);
+ }else if(b.getAttribute('data-tool')==='undo')a.pop();
+ else if(b.getAttribute('data-tool')==='clear')a.length=0;
+ else return;
+ var host=$(isEx?'exPurse':'gamePurse');
+ purse(host,a,isEx?'explore':game.level,false);
+ // Restore keyboard focus after redrawing the purse.
+ if(e.detail===0){
+   var sel=b.hasAttribute('data-add')?'[data-add="'+b.getAttribute('data-add')+'"]':b.hasAttribute('data-remove')?'[data-remove="'+b.getAttribute('data-remove')+'"]':'[data-tool="'+b.getAttribute('data-tool')+'"]';
+   var again=host.querySelector(sel);
+   if(!again||again.disabled)again=host.querySelector('[data-add="5"]');
+   if(again)again.focus({preventScroll:true});
+ }
+}
+$('gamePurse').addEventListener('click',function(e){handlePurse(e,false);});
+$('exPurse').addEventListener('click',function(e){handlePurse(e,true);});
+function workOut(q){
+ var parts=breakdown(q.target).map(label);
+ return parts.join(' + ')+' = '+fmt(q.target);
+}
+function hint(){
+ if(!game||game.done)return;
+ var g=game,q=qNow();g.hints++;
+ var now=sum(g.tray),text='';
+ if(g.hints>1){
+   var diff=q.target-now;
+   if(diff===0)text='That looks right. Tap Check Money.';
+   else if(diff<0)text='You have '+fmt(-diff)+' too much. Tap a piece in your tray to remove it.';
+   else text='You still need '+fmt(diff)+'. Try adding a '+label(breakdown(diff)[0])+'.';
+ }else if(q.mode==='change'){
+   text='Count up from '+fmt(q.cash)+' to '+fmt(q.paid)+'. ';
+   var nextDollar=Math.ceil((q.cash+1)/100)*100;
+   if(q.cash%100!==0&&nextDollar<q.paid)text+='First add '+fmt(nextDollar-q.cash)+' to reach '+fmt(nextDollar)+', then count on to '+fmt(q.paid)+'.';
+   else text+='Start with '+label(breakdown(q.target)[0])+', then add more smaller pieces.';
+ }else{
+   var first=breakdown(q.target)[0];
+   text='Start with the biggest piece: '+label(first)+'. ';
+   if(first===q.target)text+='That one piece is exactly '+fmt(q.target)+'.';
+   else text+='Then you need '+fmt(q.target-first)+' more.';
+ }
+ feedback(text,'tip');
+}
+function complete(success){
+ var g=game,q=qNow();
+ var clean=success&&g.mistakes===0;
+ var pts=success?(clean?(g.hints?75:100):50):0;
+ if(clean){g.streak++;g.bestStreak=Math.max(g.bestStreak,g.streak);}
+ else g.streak=0;
+ var bonus=clean&&g.streak>=3?10:0;
+ pts+=bonus;g.score+=pts;g.done=true;
+ g.results.push({clean:clean,pts:pts});
+ if(!clean)g.review.push(q);
+ renderGame();
+ feedback(success?'Well done! '+fmt(q.target)+' is correct. +'+pts+' points'+(bonus?' (includes '+bonus+' streak bonus)':'')+'.':'One way to make it: '+workOut(q)+'.','ok');
+ if(!success)$('fb').className='fb tip';
+}
+function check(){
+ if(!game||game.done)return;
+ var g=game,q=qNow(),now=sum(g.tray);
+ if(q.target===0){complete(now===0);return;}
+ if(!g.tray.length){feedback('Add some coins or notes to your tray first.','tip');return;}
+ if(now===q.target){complete(true);return;}
+ g.mistakes++;g.streak=0;$('gStreak').textContent='Streak 0';
+ $('showBtn').hidden=false;
+ feedback(now<q.target?'Not quite. You need '+fmt(q.target-now)+' more. Try again.':'Too much money by '+fmt(now-q.target)+'. Tap money in your tray to remove it.','no');
+}
+function next(){
+ if(!game||!game.done||game.finished)return;
+ if(game.i<game.qs.length-1){
+   game.i++;game.tray=[];game.mistakes=0;game.hints=0;game.done=false;renderGame();window.scrollTo(0,0);
+ }else finish();
+}
+function finish(){
+ var g=game;if(g.finished)return;g.finished=true;
+ var ratio=g.score/(g.qs.length*100),stars=ratio>=.85?3:ratio>=.5?2:1;
+ var key=g.mode+'-'+g.level,old=prog.levels[key]||{best:0,stars:0};
+ var pb=!g.demo&&g.score>old.best;
+ if(!g.demo){
+   prog.games++;prog.best=Math.max(prog.best,g.score);prog.streak=Math.max(prog.streak,g.bestStreak);prog.stars+=stars;
+   prog.levels[key]={best:Math.max(old.best,g.score),stars:Math.max(old.stars,stars)};save();
+ }
+ $('fTitle').textContent=stars===3?'Wonderful shopping!':stars===2?'Great work at the shop!':'Thanks for visiting the shop!';
+ $('fStars').innerHTML=[1,2,3].map(function(n){return '<span class="'+(n<=stars?'':'off')+'">★</span>';}).join('');
+ $('fStars').setAttribute('aria-label',stars+' out of 3 stars');
+ $('fPB').hidden=!(pb||g.demo);
+ $('fPB').textContent=g.demo?'Demo round':'New Personal Best!';
+ $('fScore').textContent=g.score;
+ $('fAcc').textContent=g.results.filter(function(r){return r.clean;}).length+'/'+g.qs.length;
+ $('fStreak').textContent=g.bestStreak;
+ $('review').innerHTML=g.review.length?g.review.map(function(q){
+   return '<li>'+q.items.map(function(i){return i.name;}).join(' + ')+' — '+(q.mode==='change'?'change ':'pay ')+fmt(q.target)+'<br>'+workOut(q)+'</li>';
+ }).join(''):'<li>Every customer was served correctly on the first try. Well done!</li>';
+ show('finishCard');window.scrollTo(0,0);
+}
+function item(name,art,price){return {name:name,art:art,price:price};}
+function demoGame(which){
+ var m=which==='change'||which==='round'?'change':'pay';
+ var lv=which==='round'?'master':which==='change'?'inter':'beginner';
+ start(m,lv);game.demo=true;
+ var qs={
+ pay:question([item('Icy treat','ice',75)],'pay'),
+ banana:question([item('Banana','banana',45)],'pay'),
+ change:question([item('Yo-yo','yoyo',360)],'change'),
+ round:question([item('Toy car','car',899),item('Cheese sandwich','sandwich',349)],'change')
+ };
+ game.qs[0]=qs[which]||qs.pay;
+ if(which==='pay'){game.qs[1]=qs.banana;game.qs[2]=question([item('Apple','apple',60)],'pay');}
+ renderGame();window.scrollTo(0,0);
+}
+function demoSummary(){
+ demoGame('pay');
+ game.qs.forEach(function(q,i){
+  game.i=i;game.done=false;game.mistakes=0;game.hints=0;game.tray=breakdown(q.target);
+  if(i===2){game.tray=[50];check();game.tray=breakdown(q.target);}
+  check();
+ });
+ finish();
+}
+function loadDemo(){
+ prog={best:620,streak:6,stars:14,games:5,demo:true,levels:{
+ 'pay-beginner':{best:530,stars:3},'pay-inter':{best:500,stars:2},
+ 'change-beginner':{best:400,stars:2},'change-inter':{best:620,stars:3}}};
+ save();mode='pay';level='beginner';lobby();
+}
+function openExplore(values){
+ mode='explore';ex=(values||[200,100,50,20,10,5]).slice();show('explore');purse($('exPurse'),ex,'explore',false);window.scrollTo(0,0);
+}
+document.querySelectorAll('.tab').forEach(function(t){
+ t.addEventListener('click',function(){
+   var m=t.getAttribute('data-mode');
+   if(m==='explore'){openExplore(ex);return;}
+   mode=m;game=null;lobby();window.scrollTo(0,0);
+ });
+ t.addEventListener('keydown',function(e){
+   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+   var ms=['pay','change','explore'],i=ms.indexOf(t.getAttribute('data-mode'));
+   i=(i+(e.key==='ArrowRight'?1:2))%3;e.preventDefault();$('tab-'+ms[i]).click();$('tab-'+ms[i]).focus();
+ });
+});
+$('levels').addEventListener('click',function(e){var b=e.target.closest('[data-level]');if(b){level=b.getAttribute('data-level');lobby();}});
+$('startBtn').addEventListener('click',function(){start(mode,level);window.scrollTo(0,0);});
+$('checkBtn').addEventListener('click',check);
+$('hintBtn').addEventListener('click',hint);
+$('nextBtn').addEventListener('click',next);
+$('showBtn').addEventListener('click',function(){if(game&&!game.done)complete(false);});
+$('quitBtn').addEventListener('click',function(){game=null;lobby();window.scrollTo(0,0);});
+$('homeBtn').addEventListener('click',function(){game=null;lobby();window.scrollTo(0,0);});
+$('againBtn').addEventListener('click',function(){start(game.mode,game.level);window.scrollTo(0,0);});
+var demoArmed=false;
+$('demoBtn').addEventListener('click',function(){
+ if(prog.games>0&&!prog.demo&&!demoArmed){
+   demoArmed=true;$('demoBtn').textContent='Tap again for demo';
+   $('lobbyNote').textContent='Demo progress will replace your saved progress. Tap again to continue.';
+   return;
+ }
+ demoArmed=false;$('demoBtn').textContent='Load demo progress';loadDemo();
+});
+$('resetBtn').addEventListener('click',function(){
+ if(!armed){armed=true;$('resetBtn').textContent='Tap again to reset';$('resetBtn').classList.add('arm');$('lobbyNote').textContent='Tap Reset again to clear your saved progress.';return;}
+ try{localStorage.removeItem(KEY);storageOK=true;}catch(e){storageOK=false;}
+ prog=blank();lobby();if(storageOK)$('lobbyNote').textContent='Progress reset. Ready for a new game.';
+});
+window.CoinShop={
+ state:function(){return game?JSON.parse(JSON.stringify(game)):null;},
+ levels:LEVELS,cash:cash,fmt:fmt,breakdown:breakdown,
+ loadDemo:loadDemo,demo:demoGame,demoSummary:demoSummary,openExplore:openExplore,
+ setTray:function(a){if(game&&!game.done){game.tray=a.slice();refreshPurse();}}
+};
+lobby();
+})();
+</script>
+</body>
+</html>
